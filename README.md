@@ -123,7 +123,7 @@ Versions, as tested: ROS 2 Jazzy. CycloneDDS core 0.10.5 (tag) with `rmw_cyclone
 
 ## Honest limits
 
-`rmw_unix_socket_cpp` is used in production (150+ nodes on one machine), but it is still pre-1.0 and has one maintainer. It is localhost-only by design; cross-host goes through a bridge. It passes about 90 of its own tests, but not all of the upstream rmw conformance suite (`test_rmw_implementation`) yet, and it is not safety-certified. It has a per-message size cap of about 400 KB (the AF_UNIX datagram limit, which is two times `net.core.wmem_max`; raise `net.core.wmem_max` and `net.core.rmem_max` for larger), and it does not aim to beat shared-memory DDS at raw 1:1 latency. This benchmark is synthetic ring traffic at one rate and size on one host — a scaling comparison, not a final verdict. Nothing here says anything about multi-host.
+`rmw_unix_socket_cpp` is used in production (150+ nodes on one machine), but it is still pre-1.0 and has one maintainer. It is localhost-only by design; cross-host goes through a bridge. It passes all of its own tests (286 in v0.7.0), but not all of the upstream rmw conformance suite (`test_rmw_implementation`) yet, and it is not safety-certified. It has a per-message size cap of about 400 KB (the AF_UNIX datagram limit, which is two times `net.core.wmem_max`; raise `net.core.wmem_max` and `net.core.rmem_max` for larger), and it does not aim to beat shared-memory DDS at raw 1:1 latency. This benchmark is synthetic ring traffic at one rate and size on one host — a scaling comparison, not a final verdict. Nothing here says anything about multi-host.
 
 ## See also
 
